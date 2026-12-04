@@ -54,6 +54,7 @@ struct SourceAppsView: View {
 	// MARK: Body
 	var body: some View {
 		ZStack {
+			PlusBackground()
 			if
 				let _sourceContexts,
 				!_sourceContexts.isEmpty
