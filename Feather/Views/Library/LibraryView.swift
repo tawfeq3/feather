@@ -12,6 +12,7 @@ import NimbleViews
 // MARK: - View
 struct LibraryView: View {
 	@StateObject var downloadManager = DownloadManager.shared
+	@ObservedObject private var _plusRouter = PlusRouter.shared
 	
 	@State private var _selectedInfoAppPresenting: AnyApp?
 	@State private var _selectedSigningAppPresenting: AnyApp?
@@ -133,6 +134,10 @@ struct LibraryView: View {
 				}
 			}
 			.toolbar {
+				ToolbarItem(placement: .principal) {
+					PlusBrandBadge()
+				}
+				
 				if !_editMode.isEditing {
 					ToolbarItem(placement: _settingsPlacement) {
 						Button {
@@ -219,12 +224,26 @@ struct LibraryView: View {
 					_selectedAppUUIDs.removeAll()
 				}
 			}
+			// Actions sent from the Home tab (import from Files / from URL).
+			.onChange(of: _plusRouter.pending) { _ in _consumePlusAction() }
+			.onAppear { _consumePlusAction() }
 		}
 	}
 }
 
 // MARK: - Extension: View
 extension LibraryView {
+	private func _consumePlusAction() {
+		guard let action = _plusRouter.pending else { return }
+		_plusRouter.pending = nil
+		switch action {
+		case .importIPA:
+			_isImportingPresenting = true
+		case .importURL:
+			_isDownloadingPresenting = true
+		}
+	}
+	
 	@ViewBuilder
 	private func _importActions() -> some View {
 		Button(.localized("Import from Files"), systemImage: "folder") {
