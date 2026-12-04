@@ -19,6 +19,8 @@ struct FeatherApp: App {
 	@StateObject var downloadManager = DownloadManager.shared
 	let storage = Storage.shared
 	
+	@State private var _showLaunch = true
+	
 	var body: some Scene {
 		WindowGroup {
 			VStack {
@@ -47,6 +49,18 @@ struct FeatherApp: App {
 				UIApplication.topViewController()?.view.window?.tintColor = UIColor(Color(hex: UserDefaults.standard.string(forKey: "Feather.userTintColor") ?? "#848ef9"))
 				
 				Storage.shared.ensureDefaultSources()
+			}
+			// PlusStore launch screen: covers the first frames, then dissolves.
+			.overlay {
+				if _showLaunch {
+					PlusLaunchView()
+						.transition(.opacity.combined(with: .scale(scale: 1.015)))
+						.zIndex(100)
+				}
+			}
+			.task {
+				try? await Task.sleep(nanoseconds: 1_650_000_000)
+				withAnimation(.easeInOut(duration: 0.55)) { _showLaunch = false }
 			}
 		}
 	}
