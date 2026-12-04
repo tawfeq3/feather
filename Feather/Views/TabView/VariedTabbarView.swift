@@ -9,21 +9,37 @@ import SwiftUI
 import CoreData
 import NimbleViews
 
-/// Modified: two tabs only.
+/// Modified: three tabs.
+/// - Home (الرئيسية): greeting, certificate card, quick actions, recent activity
 /// - Library: downloaded / imported / signed apps (Settings is the gear button in its toolbar)
 /// - Apps: every app from the built-in source (Sources is hidden from Settings; nobody can add/edit/remove sources from the UI)
 struct VariedTabbarView: View {
+	@State private var _selection = PlusTab.home.rawValue
+	
 	init() {
 		// Plus blue is the default tint (never overrides a color the user already chose).
 		_ = PlusDefaults.registered
 	}
 	
 	var body: some View {
-		TabView {
+		TabView(selection: $_selection) {
+			PlusHomeView { tab in
+				_selection = tab.rawValue
+			}
+			.tabItem {
+				Label {
+					Text(verbatim: "الرئيسية")
+				} icon: {
+					Image(systemName: "house.fill")
+				}
+			}
+			.tag(PlusTab.home.rawValue)
+			
 			LibraryView()
 				.tabItem {
 					Label(String.localized("Library"), systemImage: "square.stack.3d.up.fill")
 				}
+				.tag(PlusTab.library.rawValue)
 			
 			AppsTabView()
 				.tabItem {
@@ -33,6 +49,7 @@ struct VariedTabbarView: View {
 						Image(systemName: "square.grid.2x2.fill")
 					}
 				}
+				.tag(PlusTab.apps.rawValue)
 		}
 		.plusRootStyle()
 	}
@@ -74,6 +91,9 @@ struct AppsTabView: View {
 				}
 			}
 			.toolbar {
+				ToolbarItem(placement: .principal) {
+					PlusBrandBadge()
+				}
 				ToolbarItem(placement: _settingsPlacement) {
 					Button {
 						_isSettingsPresenting = true
