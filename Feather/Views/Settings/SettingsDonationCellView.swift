@@ -26,14 +26,14 @@
 					Button() {
 						UIApplication.open(site)
 					} label: {
-						_sheetButton("للتواصل والدعم", filled: true)
+						_sheetButton("للتواصل والدعم")
 					}
 					.frame(height: 45)
 					
 					Button() {
 						_showTerms = true
 					} label: {
-						_sheetButton("الشروط والأحكام", filled: false)
+						_sheetButton("الشروط والأحكام")
 					}
 					.frame(height: 45)
 				}
@@ -49,9 +49,8 @@
 		@ViewBuilder
 		private func _title() -> some View {
 			VStack(alignment: .center, spacing: 12) {
-				Image(systemName: "bag.fill")
-					.font(.system(size: 38, weight: .bold))
-					.foregroundStyle(.tint)
+				PlusBrandMark(size: 76)
+					.shadow(color: Color.accentColor.opacity(0.30), radius: 14, y: 6)
 			
 				Text(verbatim: "Plus Store")
 					.font(.title)
@@ -60,31 +59,16 @@
 			.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
 		}
 	
-		@ViewBuilder
-		private func _sheetButton(_ title: String, filled: Bool) -> some View {
-			if filled {
-				Text(title)
-					.frame(maxWidth: .infinity, maxHeight: .infinity)
-					.background(PlusAccentFill())
-					.foregroundColor(.white)
-					.clipShape(
-						RoundedRectangle(cornerRadius: 12, style: .continuous)
-					)
-					.bold()
-			} else {
-				Text(title)
-					.frame(maxWidth: .infinity, maxHeight: .infinity)
-					.background(Color.accentColor.opacity(0.12))
-					.foregroundColor(.accentColor)
-					.clipShape(
-						RoundedRectangle(cornerRadius: 12, style: .continuous)
-					)
-					.overlay(
-						RoundedRectangle(cornerRadius: 12, style: .continuous)
-							.stroke(Color.accentColor.opacity(0.35), lineWidth: 1)
-					)
-					.bold()
-			}
+		// Same look for both buttons.
+		private func _sheetButton(_ title: String) -> some View {
+			Text(title)
+				.frame(maxWidth: .infinity, maxHeight: .infinity)
+				.background(PlusAccentFill())
+				.foregroundColor(.white)
+				.clipShape(
+					RoundedRectangle(cornerRadius: 12, style: .continuous)
+				)
+				.bold()
 		}
 	}
 
