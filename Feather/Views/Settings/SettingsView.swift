@@ -45,29 +45,35 @@ struct SettingsView: View {
 				
 				Section {
 					NavigationLink(destination: AppearanceView()) {
-						Label(.localized("Appearance"), systemImage: "paintbrush")
+						_row(.localized("Appearance"), symbol: "paintbrush.fill", tint: .accentColor)
 					}
+					.plusFormRow()
 				}
 				
 				Section {
 					NavigationLink(destination: InstallationView()) {
-						Label(.localized("Installation"), systemImage: "arrow.down.circle")
+						_row(.localized("Installation"), symbol: "arrow.down.circle.fill", tint: PlusTheme.cyan)
 					}
+					.plusFormRow()
 					NavigationLink(destination: PlusSigningOptionsView()) {
-						Label(.localized("Signing Options"), systemImage: "signature")
+						_row(.localized("Signing Options"), symbol: "signature", tint: PlusTheme.indigo)
 					}
+					.plusFormRow()
 				}
 				
 				NBSection(.localized("Certificates")) {
 					if let cert = selectedCertificate {
 						CertificatesCellView(cert: cert)
+							.plusFormRow()
 					} else {
 						Text(.localized("No Certificate"))
 							.font(.footnote)
 							.foregroundColor(.disabled())
+							.plusFormRow()
 					}
 				}
 			}
+			.plusScreenBackground()
 			.toolbar {
 				ToolbarItem(placement: .topBarTrailing) {
 					Button {
@@ -77,6 +83,17 @@ struct SettingsView: View {
 					}
 				}
 			}
+		}
+	}
+}
+
+// MARK: - Row helper
+extension SettingsView {
+	@ViewBuilder
+	fileprivate func _row(_ title: String, symbol: String, tint: Color) -> some View {
+		HStack(spacing: 12) {
+			PlusIconBadge(symbol: symbol, tint: tint)
+			Text(title)
 		}
 	}
 }
@@ -130,6 +147,7 @@ struct PlusSigningOptionsView: View {
 				Text(.localized("This will delete your imported application after signing, to save on using unneeded space."))
 			}
 		}
+		.plusScreenBackground()
 		.onChange(of: _optionsManager.options) { _ in
 			_optionsManager.saveOptions()
 		}
@@ -144,5 +162,6 @@ struct PlusSigningOptionsView: View {
 		Toggle(isOn: isOn) {
 			Label(title, systemImage: systemImage)
 		}
+		.plusFormRow()
 	}
 }
