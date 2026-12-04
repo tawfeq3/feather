@@ -13,13 +13,16 @@ import NimbleViews
 /// - Library: downloaded / imported / signed apps (Settings is the gear button in its toolbar)
 /// - Apps: every app from the built-in source (Sources is hidden from Settings; nobody can add/edit/remove sources from the UI)
 struct VariedTabbarView: View {
-	init() {}
+	init() {
+		// Plus blue is the default tint (never overrides a color the user already chose).
+		_ = PlusDefaults.registered
+	}
 	
 	var body: some View {
 		TabView {
 			LibraryView()
 				.tabItem {
-					Label(String.localized("Library"), systemImage: "square.grid.2x2")
+					Label(String.localized("Library"), systemImage: "square.stack.3d.up.fill")
 				}
 			
 			AppsTabView()
@@ -27,10 +30,11 @@ struct VariedTabbarView: View {
 					Label {
 						Text(verbatim: "التطبيقات")
 					} icon: {
-						Image(systemName: "arrow.down.app")
+						Image(systemName: "square.grid.2x2.fill")
 					}
 				}
 		}
+		.plusRootStyle()
 	}
 }
 
@@ -102,6 +106,7 @@ struct AppsTabView: View {
 			} description: {
 				Text(verbatim: "لا توجد تطبيقات متاحة حالياً")
 			}
+			.background(PlusBackground())
 		} else {
 			Text(verbatim: "لا توجد تطبيقات متاحة حالياً")
 				.foregroundStyle(.secondary)
