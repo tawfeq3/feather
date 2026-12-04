@@ -52,11 +52,12 @@ struct DownloadButtonView: View {
 				} label: {
 					Text(verbatim: "تنزيل")
 						.lineLimit(0)
-						.font(.headline.bold())
-						.foregroundStyle(Color.accentColor)
-						.padding(.horizontal, 24)
-						.padding(.vertical, 6)
-						.background(Color(uiColor: .quaternarySystemFill))
+						.font(.system(.subheadline, design: .rounded).weight(.bold))
+						.foregroundStyle(.white)
+						.padding(.horizontal, 22)
+						.padding(.vertical, 7)
+						.background(PlusAccentFill())
+						.overlay(Capsule().stroke(Color.white.opacity(0.22), lineWidth: 0.7))
 						.clipShape(Capsule())
 				}
 				.buttonStyle(.borderless)
