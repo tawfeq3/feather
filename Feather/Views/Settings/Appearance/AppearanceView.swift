@@ -48,6 +48,7 @@ struct AppearanceView: View {
 					}
 				}
 				.pickerStyle(.segmented)
+				.plusFormRow()
 			}
 			
 			NBSection(.localized("Theme")) {
@@ -62,13 +63,16 @@ struct AppearanceView: View {
 					selection: _tintColorBinding,
 					supportsOpacity: false
 				)
+				.plusFormRow()
 			}
 			
 			if #available(iOS 18.0, *) {
 				NBSection(.localized("Library")) {
 					Toggle(.localized("Dynamic Icons"), isOn: $_shouldChangeIconsBasedOffStyle)
+						.plusFormRow()
 					if #available(iOS 18.2, *) {
 						Toggle(.localized("Tinted Icons"), isOn: $_shouldTintIcons)
+							.plusFormRow()
 					}
 				}
 			}
@@ -87,8 +91,10 @@ struct AppearanceView: View {
 				}
 				.labelsHidden()
 				.pickerStyle(.inline)
+				.plusFormRow()
 			}
 		}
+		.plusScreenBackground()
 		.onChange(of: _userIntefacerStyle) { value in
 			if let style = UIUserInterfaceStyle(rawValue: value) {
 				UIApplication.topViewController()?.view.window?.overrideUserInterfaceStyle = style
