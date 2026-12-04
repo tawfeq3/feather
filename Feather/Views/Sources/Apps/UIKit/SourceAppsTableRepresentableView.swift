@@ -282,7 +282,7 @@ extension SourceAppsTableRepresentableView { class Coordinator: NSObject, UITabl
 			.font(.headline)
 			.padding(.vertical, 2)
 		}
-		.background(.clear)
+		.background(Color.clear)
 		
 		return headerView
 	}
