@@ -21,6 +21,8 @@ struct SourceAppsTableRepresentableView: UIViewRepresentable {
 		tableView.delegate = context.coordinator
 		tableView.dataSource = context.coordinator
 		tableView.register(UITableViewCell.self, forCellReuseIdentifier: "AppCell")
+		tableView.backgroundColor = .clear
+		tableView.separatorStyle = .none
 		tableView.register(UITableViewHeaderFooterView.self, forHeaderFooterViewReuseIdentifier: "SectionHeader")
 		
 		if #available(iOS 17, *) {
@@ -233,8 +235,16 @@ extension SourceAppsTableRepresentableView { class Coordinator: NSObject, UITabl
 		case .date: entry = _groupedAppsByDate[_sortedSectionTitles[indexPath.section]]?[indexPath.row] ?? _sortedApps[indexPath.row]
 		}
 
+		cell.backgroundColor = .clear
 		cell.contentConfiguration = UIHostingConfiguration {
 			SourceAppsCellView(sourceURL: entry.sourceURL, source: entry.source, app: entry.app)
+		}
+		.margins(.horizontal, 28)
+		.margins(.vertical, 12)
+		.background {
+			PlusCardFill(radius: PlusTheme.Radius.row)
+				.padding(.horizontal, 14)
+				.padding(.vertical, 4)
 		}
 		return cell
 	}
@@ -263,6 +273,7 @@ extension SourceAppsTableRepresentableView { class Coordinator: NSObject, UITabl
 		case .name, .date: title = _sortedSectionTitles[section]
 		}
 		
+		headerView?.backgroundConfiguration = UIBackgroundConfiguration.clear()
 		headerView?.contentConfiguration = UIHostingConfiguration {
 			HStack {
 				Text(verbatim: title)
@@ -271,6 +282,7 @@ extension SourceAppsTableRepresentableView { class Coordinator: NSObject, UITabl
 			.font(.headline)
 			.padding(.vertical, 2)
 		}
+		.background(.clear)
 		
 		return headerView
 	}
