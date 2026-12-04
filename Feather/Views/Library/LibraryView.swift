@@ -87,6 +87,7 @@ struct LibraryView: View {
 								selectedAppUUIDs: $_selectedAppUUIDs
 							)
 							.compatMatchedTransitionSource(id: app.uuid ?? "", ns: _namespace)
+							.plusListRow()
 						}
 					}
 				}
@@ -108,6 +109,7 @@ struct LibraryView: View {
 								selectedAppUUIDs: $_selectedAppUUIDs
 							)
 							.compatMatchedTransitionSource(id: app.uuid ?? "", ns: _namespace)
+							.plusListRow()
 						}
 					}
 				}
@@ -119,6 +121,17 @@ struct LibraryView: View {
 				}
 			}
 			.scrollDismissesKeyboard(.interactively)
+			.plusScreenBackground()
+			.overlay {
+				if _signedApps.isEmpty && _importedApps.isEmpty && _searchText.isEmpty {
+					PlusEmptyState(
+						title: "لا توجد تطبيقات بعد",
+						subtitle: "حمّل تطبيقًا من تبويب التطبيقات أو استورد ملف IPA من زر +",
+						symbol: "square.stack.3d.up.fill"
+					)
+					.allowsHitTesting(false)
+				}
+			}
 			.toolbar {
 				if !_editMode.isEditing {
 					ToolbarItem(placement: _settingsPlacement) {
