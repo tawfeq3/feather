@@ -39,6 +39,8 @@ struct PlusBrandBadge: View {
 			PlusBrandMark(size: size)
 			Text(verbatim: "PlusStore")
 				.font(.system(large ? .title3 : .headline, design: .rounded).weight(.bold))
+				.lineLimit(1)
+				.fixedSize(horizontal: true, vertical: true)
 				.foregroundStyle(
 					LinearGradient(
 						colors: [Color.accentColor, PlusTheme.cyan],
@@ -47,6 +49,7 @@ struct PlusBrandBadge: View {
 					)
 				)
 		}
+		.fixedSize(horizontal: true, vertical: false)
 		.accessibilityElement(children: .combine)
 	}
 }
