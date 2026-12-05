@@ -226,7 +226,7 @@ struct PlusHomeView: View {
 		var calendar = Calendar(identifier: .gregorian)
 		calendar.timeZone = TimeZone(identifier: "Asia/Riyadh") ?? .current
 		let hour = calendar.component(.hour, from: _now)
-		return (5..<12).contains(hour) ? "صباح الخير" : "مساء الخير"
+		return (1..<12).contains(hour) ? "صباح الخير" : "مساء الخير"
 	}
 	
 	private var _expiryText: String {
