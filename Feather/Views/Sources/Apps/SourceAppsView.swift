@@ -49,6 +49,11 @@ struct SourceAppsView: View {
 	
 	var object: [AltSource]
 	@ObservedObject var viewModel: SourcesViewModel
+	/// Overrides the navigation title (the Apps tab shows "التطبيقات").
+	var customTitle: String? = nil
+	/// When set, a gear button is shown next to the sort button.
+	var onSettings: (() -> Void)? = nil
+	@Environment(\.layoutDirection) private var _layoutDirection
 	@State private var _sourceContexts: [SourceRepositoryContext]?
 	
 	// MARK: Body
@@ -71,15 +76,28 @@ struct SourceAppsView: View {
 				ProgressView()
 			}
 		}
-		.navigationTitle(_navigationTitle)
+		.navigationTitle(customTitle ?? _navigationTitle)
 		.searchable(text: $_searchText, placement: .platform())
 		.toolbar {
-			NBToolbarMenu(
-				systemImage: "line.3.horizontal.decrease",
-				style: .icon,
-				placement: .topBarTrailing
-			) {
-				_sortActions()
+			ToolbarItem(placement: .topBarTrailing) {
+				Menu {
+					_sortActions()
+				} label: {
+					PlusCircleIcon(symbol: "line.3.horizontal.decrease")
+				}
+			}
+			.plusFlatToolbar()
+			
+			if onSettings != nil {
+				ToolbarItem(placement: _layoutDirection == .rightToLeft ? .topBarTrailing : .topBarLeading) {
+					Button {
+						onSettings?()
+					} label: {
+						PlusCircleIcon(symbol: "gearshape.2")
+					}
+					.buttonStyle(.plain)
+				}
+				.plusFlatToolbar()
 			}
 		}
 		.onAppear {
