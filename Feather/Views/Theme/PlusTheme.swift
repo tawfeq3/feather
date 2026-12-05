@@ -202,8 +202,28 @@ struct PlusEmptyState: View {
 	}
 }
 
+// MARK: - Glass pill (translucent capsule button)
+struct PlusGlassPill: ViewModifier {
+	func body(content: Content) -> some View {
+		if #available(iOS 26.0, *) {
+			content
+				.glassEffect(.regular.tint(Color.accentColor.opacity(0.22)), in: Capsule())
+		} else {
+			content
+				.background(Capsule().fill(.ultraThinMaterial))
+				.background(Capsule().fill(Color.accentColor.opacity(0.10)))
+				.overlay(Capsule().stroke(Color.accentColor.opacity(0.35), lineWidth: 0.8))
+		}
+	}
+}
+
 // MARK: - View helpers
 extension View {
+	/// Translucent glass capsule (Liquid Glass on iOS 26, material + hairline before).
+	func plusGlassPill() -> some View {
+		modifier(PlusGlassPill())
+	}
+
 	/// A Library row as a floating glass card (plain List).
 	func plusListRow() -> some View {
 		self
