@@ -11,8 +11,8 @@ import NimbleViews
 
 /// Modified: three tabs.
 /// - Home (الرئيسية): greeting, certificate card, quick actions, recent activity
-/// - Library: downloaded / imported / signed apps (Settings is the gear button in its toolbar)
 /// - Apps: every app from the built-in source (Sources is hidden from Settings; nobody can add/edit/remove sources from the UI)
+/// - Library: downloaded / imported / signed apps (Settings is the gear button in its toolbar)
 struct VariedTabbarView: View {
 	@State private var _selection = PlusTab.home.rawValue
 	
@@ -35,12 +35,6 @@ struct VariedTabbarView: View {
 			}
 			.tag(PlusTab.home.rawValue)
 			
-			LibraryView()
-				.tabItem {
-					Label(String.localized("Library"), systemImage: "square.stack.3d.up.fill")
-				}
-				.tag(PlusTab.library.rawValue)
-			
 			AppsTabView()
 				.tabItem {
 					Label {
@@ -50,6 +44,12 @@ struct VariedTabbarView: View {
 					}
 				}
 				.tag(PlusTab.apps.rawValue)
+			
+			LibraryView()
+				.tabItem {
+					Label(String.localized("Library"), systemImage: "square.stack.3d.up.fill")
+				}
+				.tag(PlusTab.library.rawValue)
 		}
 		.plusRootStyle()
 	}
@@ -83,7 +83,9 @@ struct AppsTabView: View {
 				} else if _isReady {
 					SourceAppsView(
 						object: Array(_sources),
-						viewModel: _viewModel
+						viewModel: _viewModel,
+						customTitle: "التطبيقات",
+						onSettings: { _isSettingsPresenting = true }
 					)
 					.id(_sources.compactMap { $0.sourceURL?.absoluteString })
 				} else {
@@ -92,14 +94,21 @@ struct AppsTabView: View {
 			}
 			.toolbar {
 				ToolbarItem(placement: .topBarLeading) {
-					PlusBrandBadge()
+					PlusBrandBadge(size: 30, large: true)
 				}
-				ToolbarItem(placement: _settingsPlacement) {
-					Button {
-						_isSettingsPresenting = true
-					} label: {
-						Image(systemName: "gearshape.2")
+				.plusFlatToolbar()
+				
+				// While the list is showing, the gear lives next to the sort button inside it.
+				if _sources.isEmpty || !_isReady {
+					ToolbarItem(placement: _settingsPlacement) {
+						Button {
+							_isSettingsPresenting = true
+						} label: {
+							PlusCircleIcon(symbol: "gearshape.2")
+						}
+						.buttonStyle(.plain)
 					}
+					.plusFlatToolbar()
 				}
 			}
 		}
