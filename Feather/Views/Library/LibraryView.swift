@@ -134,8 +134,12 @@ struct LibraryView: View {
 				}
 			}
 			.toolbar {
-				ToolbarItem(placement: .principal) {
+				ToolbarItem(placement: .topBarLeading) {
 					PlusBrandBadge()
+				}
+				
+				ToolbarItem(placement: .topBarTrailing) {
+					EditButton()
 				}
 				
 				if !_editMode.isEditing {
@@ -146,10 +150,6 @@ struct LibraryView: View {
 							Image(systemName: "gearshape.2")
 						}
 					}
-				}
-				
-				ToolbarItem(placement: .topBarLeading) {
-					EditButton()
 				}
 				
 				if _editMode.isEditing {
