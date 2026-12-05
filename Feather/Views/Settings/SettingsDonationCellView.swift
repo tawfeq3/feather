@@ -59,16 +59,13 @@
 			.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
 		}
 	
-		// Same look for both buttons.
+		// Same glass look for both buttons (like the Download / Sign buttons).
 		private func _sheetButton(_ title: String) -> some View {
 			Text(title)
+				.font(.system(.body, design: .rounded).weight(.bold))
+				.foregroundStyle(Color.accentColor)
 				.frame(maxWidth: .infinity, maxHeight: .infinity)
-				.background(PlusAccentFill())
-				.foregroundColor(.white)
-				.clipShape(
-					RoundedRectangle(cornerRadius: 12, style: .continuous)
-				)
-				.bold()
+				.plusGlassPill()
 		}
 	}
 
