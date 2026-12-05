@@ -193,6 +193,7 @@ struct SourceAppsDetailView: View {
 		}
 		.flexibleHeaderScrollView()
 		.shouldSetInset()
+		.background(PlusBackground())
 		.toolbar {
 			NBToolbarButton(
 				systemImage: "square.and.arrow.up",
