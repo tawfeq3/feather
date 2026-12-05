@@ -135,21 +135,12 @@ struct LibraryView: View {
 			}
 			.toolbar {
 				ToolbarItem(placement: .topBarLeading) {
-					PlusBrandBadge()
+					PlusBrandBadge(size: 30, large: true)
 				}
+				.plusFlatToolbar()
 				
 				ToolbarItem(placement: .topBarTrailing) {
 					EditButton()
-				}
-				
-				if !_editMode.isEditing {
-					ToolbarItem(placement: _settingsPlacement) {
-						Button {
-							_isSettingsPresenting = true
-						} label: {
-							Image(systemName: "gearshape.2")
-						}
-					}
 				}
 				
 				if _editMode.isEditing {
@@ -161,13 +152,24 @@ struct LibraryView: View {
 						_bulkDeleteSelectedApps()
 					}
 				} else {
-					NBToolbarMenu(
-						systemImage: "plus",
-						style: .icon,
-						placement: .topBarTrailing
-					) {
-						_importActions()
+					ToolbarItem(placement: .topBarTrailing) {
+						Menu {
+							_importActions()
+						} label: {
+							PlusCircleIcon(symbol: "plus")
+						}
 					}
+					.plusFlatToolbar()
+					
+					ToolbarItem(placement: _settingsPlacement) {
+						Button {
+							_isSettingsPresenting = true
+						} label: {
+							PlusCircleIcon(symbol: "gearshape.2")
+						}
+						.buttonStyle(.plain)
+					}
+					.plusFlatToolbar()
 				}
 			}
 			.environment(\.editMode, $_editMode)
