@@ -13,6 +13,7 @@ class OptionsManager: ObservableObject {
 	static let shared = OptionsManager()
 	
 	private let _key = "signing_options"
+	private let _plusDefaultsKey = "plus.signingDefaults.v1"
 	
 	@Published var options: Options {
 		didSet {
@@ -35,7 +36,20 @@ class OptionsManager: ObservableObject {
 				}
 				
 				let mergedData = try JSONSerialization.data(withJSONObject: mergedDict)
-				self.options = try JSONDecoder().decode(Options.self, from: mergedData)
+				var decoded = try JSONDecoder().decode(Options.self, from: mergedData)
+				
+				// PlusStore: turn on "Remove Provisioning" and "Install after signing" once for
+				// existing installs too (afterwards the user's own choice is respected).
+				if !UserDefaults.standard.bool(forKey: _plusDefaultsKey) {
+					decoded.removeProvisioning = true
+					decoded.post_installAppAfterSigned = true
+					UserDefaults.standard.set(true, forKey: _plusDefaultsKey)
+					if let encoded = try? JSONEncoder().encode(decoded) {
+						UserDefaults.standard.set(encoded, forKey: _key)
+					}
+				}
+				
+				self.options = decoded
 				return
 			} catch {
 				print("Failed to decode or merge options, falling back to defaults :/ \(error)")
@@ -43,6 +57,7 @@ class OptionsManager: ObservableObject {
 		}
 		
 		self.options = defaults
+		UserDefaults.standard.set(true, forKey: _plusDefaultsKey)
 		
 		if let encoded = try? JSONEncoder().encode(defaults) {
 			UserDefaults.standard.set(encoded, forKey: _key)
@@ -162,7 +177,7 @@ struct Options: Codable, Equatable {
 		gameMode: false,
 		ipadFullscreen: false,
 		removeURLScheme: false,
-		removeProvisioning: false,
+		removeProvisioning: true,
 		changeLanguageFilesForCustomDisplayName: false,
 		injectIntoExtensions: false,
 		mergeEntitlements: false,
@@ -175,7 +190,7 @@ struct Options: Codable, Equatable {
 		
 		// MARK: Post Modifications
 		
-		post_installAppAfterSigned: false,
+		post_installAppAfterSigned: true,
 		post_deleteAppAfterSigned: false
 	)
 	
