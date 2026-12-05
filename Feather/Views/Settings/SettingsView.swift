@@ -60,18 +60,6 @@ struct SettingsView: View {
 					}
 					.plusFormRow()
 				}
-				
-				NBSection(.localized("Certificates")) {
-					if let cert = selectedCertificate {
-						CertificatesCellView(cert: cert)
-							.plusFormRow()
-					} else {
-						Text(.localized("No Certificate"))
-							.font(.footnote)
-							.foregroundColor(.disabled())
-							.plusFormRow()
-					}
-				}
 			}
 			.plusScreenBackground()
 			.toolbar {
