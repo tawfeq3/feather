@@ -91,7 +91,7 @@ struct AppsTabView: View {
 				}
 			}
 			.toolbar {
-				ToolbarItem(placement: .principal) {
+				ToolbarItem(placement: .topBarLeading) {
 					PlusBrandBadge()
 				}
 				ToolbarItem(placement: _settingsPlacement) {
