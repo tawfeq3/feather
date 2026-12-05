@@ -14,8 +14,8 @@ import NimbleViews
 // MARK: - Tabs & routing
 enum PlusTab: Int {
 	case home = 0
-	case library = 1
-	case apps = 2
+	case apps = 1
+	case library = 2
 }
 
 /// Lets the Home tab ask the Library tab to open its existing import flows.
@@ -48,6 +48,36 @@ struct PlusBrandBadge: View {
 				)
 		}
 		.accessibilityElement(children: .combine)
+	}
+}
+
+// MARK: - Circle icon button (same look on every tab)
+struct PlusCircleIcon: View {
+	let symbol: String
+	
+	var body: some View {
+		Image(systemName: symbol)
+			.font(.system(size: 16, weight: .bold))
+			.foregroundStyle(.primary)
+			.frame(width: 40, height: 40)
+			.background(
+				Circle()
+					.fill(.ultraThinMaterial)
+					.overlay(Circle().stroke(PlusTheme.border.opacity(0.7), lineWidth: 0.7))
+			)
+	}
+}
+
+// MARK: - Toolbar: remove the automatic Liquid Glass bubble (iOS 26)
+extension ToolbarContent {
+	/// Keeps a toolbar item flat, so it looks exactly like the Home tab's top bar.
+	@ToolbarContentBuilder
+	func plusFlatToolbar() -> some ToolbarContent {
+		if #available(iOS 26.0, *) {
+			self.sharedBackgroundVisibility(.hidden)
+		} else {
+			self
+		}
 	}
 }
 
@@ -292,27 +322,15 @@ struct PlusHomeView: View {
 					Label(String.localized("Import from URL"), systemImage: "globe")
 				}
 			} label: {
-				_circleIcon("plus")
+				PlusCircleIcon(symbol: "plus")
 			}
 			Button {
 				_isSettingsPresenting = true
 			} label: {
-				_circleIcon("gearshape.2")
+				PlusCircleIcon(symbol: "gearshape.2")
 			}
 			.buttonStyle(.plain)
 		}
-	}
-	
-	private func _circleIcon(_ symbol: String) -> some View {
-		Image(systemName: symbol)
-			.font(.system(size: 16, weight: .bold))
-			.foregroundStyle(.primary)
-			.frame(width: 40, height: 40)
-			.background(
-				Circle()
-					.fill(.ultraThinMaterial)
-					.overlay(Circle().stroke(PlusTheme.border.opacity(0.7), lineWidth: 0.7))
-			)
 	}
 	
 	// MARK: Greeting
@@ -322,7 +340,7 @@ struct PlusHomeView: View {
 				.font(.system(size: 40, weight: .bold, design: .rounded))
 				.foregroundStyle(.primary)
 				.fixedSize(horizontal: false, vertical: true)
-			Text(verbatim: "كل ما تحتاجه لتغيير الموقع في مكان واحد")
+			Text(verbatim: "متجر متخصص لبرامج تغيير الموقع")
 				.font(.system(.subheadline, design: .rounded))
 				.foregroundStyle(.secondary)
 				.fixedSize(horizontal: false, vertical: true)
