@@ -38,7 +38,7 @@ class OptionsManager: ObservableObject {
 				let mergedData = try JSONSerialization.data(withJSONObject: mergedDict)
 				var decoded = try JSONDecoder().decode(Options.self, from: mergedData)
 				
-				// PlusStore: turn on "Remove Provisioning" and "Install after signing" once for
+				// Plus GPS: turn on "Remove Provisioning" and "Install after signing" once for
 				// existing installs too (afterwards the user's own choice is respected).
 				if !UserDefaults.standard.bool(forKey: _plusDefaultsKey) {
 					decoded.removeProvisioning = true
