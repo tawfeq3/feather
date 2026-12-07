@@ -11,38 +11,21 @@
 
 	struct SettingsDonationCellView: View {
 		var site: String
-		@State private var _showTerms = false
 	
 		var body: some View {
 			Section {
 				VStack(spacing: 14) {
 					_title()
-					Text(verbatim: "متجر متخصص في برامج تغير الموقع")
+					Text(verbatim: "متخصص في برامج تغيير الموقع")
 						.font(.body)
 						.foregroundStyle(.secondary)
 						.multilineTextAlignment(.center)
 						.frame(maxWidth: .infinity)
-				
-					Button() {
-						UIApplication.open(site)
-					} label: {
-						_sheetButton("للتواصل والدعم")
-					}
-					.frame(height: 45)
-					
-					Button() {
-						_showTerms = true
-					} label: {
-						_sheetButton("الشروط والأحكام")
-					}
-					.frame(height: 45)
+					_credits()
 				}
 				.padding(.vertical, 12)
 				.buttonStyle(.plain)
 				.plusFormRow()
-			}
-			.sheet(isPresented: $_showTerms) {
-				PlusTermsView()
 			}
 		}
 	
@@ -52,11 +35,42 @@
 				PlusBrandMark(size: 76)
 					.shadow(color: Color.accentColor.opacity(0.30), radius: 14, y: 6)
 			
-				Text(verbatim: "Plus Store")
+				Text(verbatim: "Plus GPS")
 					.font(.title)
 					.bold()
 			}
 			.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+		}
+	
+		// Developer credit: gradient name inside a soft glass capsule.
+		@ViewBuilder
+		private func _credits() -> some View {
+			VStack(spacing: 6) {
+				Text(verbatim: "developed by")
+					.font(.system(.caption, design: .rounded).weight(.medium))
+					.foregroundStyle(.secondary)
+					.textCase(.uppercase)
+					.tracking(1.2)
+				
+				HStack(spacing: 8) {
+					Image(systemName: "chevron.left.forwardslash.chevron.right")
+						.font(.system(size: 13, weight: .bold))
+					Text(verbatim: "Tawfiq AlMutairi")
+						.font(.system(.headline, design: .rounded).weight(.bold))
+				}
+				.foregroundStyle(
+					LinearGradient(
+						colors: [Color.accentColor, PlusTheme.cyan],
+						startPoint: .leading,
+						endPoint: .trailing
+					)
+				)
+				.padding(.horizontal, 18)
+				.padding(.vertical, 10)
+				.plusGlassPill()
+			}
+			.frame(maxWidth: .infinity)
+			.padding(.top, 4)
 		}
 	
 		// Same glass look for both buttons (like the Download / Sign buttons).
