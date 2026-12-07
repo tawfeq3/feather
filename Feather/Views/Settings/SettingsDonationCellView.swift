@@ -42,33 +42,16 @@
 			.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
 		}
 	
-		// Developer credit: gradient name inside a soft glass capsule.
+		// Developer credit: both lines share the same font and color.
 		@ViewBuilder
 		private func _credits() -> some View {
-			VStack(spacing: 6) {
-				Text(verbatim: "developed by")
-					.font(.system(.caption, design: .rounded).weight(.medium))
-					.foregroundStyle(.secondary)
-					.textCase(.uppercase)
-					.tracking(1.2)
-				
-				HStack(spacing: 8) {
-					Image(systemName: "chevron.left.forwardslash.chevron.right")
-						.font(.system(size: 13, weight: .bold))
-					Text(verbatim: "Tawfiq AlMutairi")
-						.font(.system(.headline, design: .rounded).weight(.bold))
-				}
-				.foregroundStyle(
-					LinearGradient(
-						colors: [Color.accentColor, PlusTheme.cyan],
-						startPoint: .leading,
-						endPoint: .trailing
-					)
-				)
-				.padding(.horizontal, 18)
-				.padding(.vertical, 10)
-				.plusGlassPill()
+			VStack(spacing: 4) {
+				Text(verbatim: "DEVELOPED BY")
+				Text(verbatim: "TAWFIQ ALMUTAIRI")
 			}
+			.font(.system(.caption, design: .rounded).weight(.medium))
+			.foregroundStyle(.secondary)
+			.tracking(1.2)
 			.frame(maxWidth: .infinity)
 			.padding(.top, 4)
 		}
