@@ -183,7 +183,7 @@ completion(nil)
 
 func deleteSource(for source: AltSource) {
 
-// the built-in Plus Store source can't be deleted
+// the built-in Plus GPS source can't be deleted
 
 guard source.identifier != Storage.plusSourceIdentifier else { return }
 
@@ -198,7 +198,7 @@ saveContext()
 
 static let plusSourceIdentifier = "com.plus.esign"
 
-static let plusSourceURL = URL(string: "https://raw.githubusercontent.com/tawfeq3/Plus/main/app.json")!
+static let plusSourceURL = URL(string: "https://raw.githubusercontent.com/tawfeq3/man/main/app.json")!
 
 
 func ensureDefaultSources() {
@@ -207,7 +207,7 @@ addSource(
 
 Storage.plusSourceURL,
 
-name: "Plus Store",
+name: "Plus GPS",
 
 identifier: Storage.plusSourceIdentifier,
 
