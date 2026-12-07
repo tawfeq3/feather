@@ -15,7 +15,7 @@ struct SourcesCellView: View {
 	
 	var source: AltSource
 	
-	/// The built-in Plus Store source can't be deleted.
+	/// The built-in Plus GPS source can't be deleted.
 	private var _isBuiltIn: Bool {
 		source.identifier == Storage.plusSourceIdentifier
 	}
