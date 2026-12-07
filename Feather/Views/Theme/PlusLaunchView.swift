@@ -2,7 +2,7 @@
 //  PlusLaunchView.swift
 //  Feather
 //
-//  PlusStore brand mark + animated launch screen (ported from SayoSign's launch experience).
+//  Plus GPS brand mark + animated launch screen (ported from SayoSign's launch experience).
 //  Drawn in SwiftUI after the app is already running; it only covers the first frames.
 //
 
@@ -107,7 +107,7 @@ struct PlusLaunchView: View {
 				.opacity(appeared ? 1 : 0)
 				
 				VStack(spacing: 8) {
-					Text(verbatim: "PlusStore")
+					Text(verbatim: "Plus GPS")
 						.font(.system(size: 42, weight: .bold, design: .rounded))
 						.tracking(-1)
 						.foregroundStyle(
@@ -152,6 +152,6 @@ struct PlusLaunchView: View {
 			withAnimation(.easeInOut(duration: 1.6).repeatForever(autoreverses: false).delay(0.3)) { shimmer = true }
 		}
 		.accessibilityElement(children: .combine)
-		.accessibilityLabel(Text(verbatim: "PlusStore. متخصص في برامج تغير الموقع"))
+		.accessibilityLabel(Text(verbatim: "Plus GPS. متخصص في برامج تغير الموقع"))
 	}
 }

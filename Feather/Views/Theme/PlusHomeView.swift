@@ -37,7 +37,7 @@ struct PlusBrandBadge: View {
 	var body: some View {
 		HStack(spacing: large ? 10 : 7) {
 			PlusBrandMark(size: size)
-			Text(verbatim: "PlusStore")
+			Text(verbatim: "Plus GPS")
 				.font(.system(large ? .title3 : .headline, design: .rounded).weight(.bold))
 				.lineLimit(1)
 				.fixedSize(horizontal: true, vertical: true)
@@ -342,10 +342,6 @@ struct PlusHomeView: View {
 			Text(verbatim: _greeting)
 				.font(.system(size: 40, weight: .bold, design: .rounded))
 				.foregroundStyle(.primary)
-				.fixedSize(horizontal: false, vertical: true)
-			Text(verbatim: "متجر متخصص لبرامج تغيير الموقع")
-				.font(.system(.subheadline, design: .rounded))
-				.foregroundStyle(.secondary)
 				.fixedSize(horizontal: false, vertical: true)
 		}
 		.frame(maxWidth: .infinity, alignment: .leading)
