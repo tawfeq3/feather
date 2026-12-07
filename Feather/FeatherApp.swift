@@ -50,7 +50,7 @@ struct FeatherApp: App {
 				
 				Storage.shared.ensureDefaultSources()
 			}
-			// PlusStore launch screen: covers the first frames, then dissolves.
+			// Plus GPS launch screen: covers the first frames, then dissolves.
 			.overlay {
 				if _showLaunch {
 					PlusLaunchView()
