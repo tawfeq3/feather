@@ -2,7 +2,7 @@
 //  PlusLogoData.swift
 //  Feather
 //
-//  The Plus GPS logo embedded as base64 JPEG (288 px) so no asset catalog edit is needed.
+//  The PlusStore logo embedded as base64 JPEG (288 px) so no asset catalog edit is needed.
 //
 
 import UIKit
