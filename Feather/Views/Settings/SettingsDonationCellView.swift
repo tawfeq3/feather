@@ -11,21 +11,38 @@
 
 	struct SettingsDonationCellView: View {
 		var site: String
+		@State private var _showTerms = false
 	
 		var body: some View {
 			Section {
 				VStack(spacing: 14) {
 					_title()
-					Text(verbatim: "متخصص في برامج تغيير الموقع")
+					Text(verbatim: "متجر متخصص في برامج تغير الموقع")
 						.font(.body)
 						.foregroundStyle(.secondary)
 						.multilineTextAlignment(.center)
 						.frame(maxWidth: .infinity)
-					_credits()
+				
+					Button() {
+						UIApplication.open(site)
+					} label: {
+						_sheetButton("للتواصل والدعم")
+					}
+					.frame(height: 45)
+					
+					Button() {
+						_showTerms = true
+					} label: {
+						_sheetButton("الشروط والأحكام")
+					}
+					.frame(height: 45)
 				}
 				.padding(.vertical, 12)
 				.buttonStyle(.plain)
 				.plusFormRow()
+			}
+			.sheet(isPresented: $_showTerms) {
+				PlusTermsView()
 			}
 		}
 	
@@ -35,25 +52,11 @@
 				PlusBrandMark(size: 76)
 					.shadow(color: Color.accentColor.opacity(0.30), radius: 14, y: 6)
 			
-				Text(verbatim: "Plus GPS")
+				Text(verbatim: "Plus Store")
 					.font(.title)
 					.bold()
 			}
 			.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
-		}
-	
-		// Developer credit: both lines share the same font and color.
-		@ViewBuilder
-		private func _credits() -> some View {
-			VStack(spacing: 4) {
-				Text(verbatim: "DEVELOPED BY")
-				Text(verbatim: "TAWFIQ ALMUTAIRI")
-			}
-			.font(.system(.caption, design: .rounded).weight(.medium))
-			.foregroundStyle(.secondary)
-			.tracking(1.2)
-			.frame(maxWidth: .infinity)
-			.padding(.top, 4)
 		}
 	
 		// Same glass look for both buttons (like the Download / Sign buttons).
